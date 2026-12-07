@@ -21,7 +21,6 @@ class Card:
         self.login_pin = ''
         self.row = []
         self.balance = 0
-        self.receiver_balance = 0
         
     def create_account(self):
         print("Your card has been created")
@@ -86,7 +85,7 @@ class Card:
                 print('\nTransfer\nEnter card number:')
                 receiver_card = input()
                 cur.execute(f'SELECT id, number,pin,balance FROM card WHERE number = {receiver_card};')
-
+                
                 if not self.luhn_2(receiver_card):
                     print('Probably you made a mistake in the card number. Please try again!')
                 elif not cur.fetchone():
@@ -98,13 +97,16 @@ class Card:
                     else:
                         self.balance -= transfer
                         cur.execute(f'UPDATE card SET balance = {self.balance} WHERE number = {self.login_card};')
-                        self.receiver_balance += transfer
-                        cur.execute(f'UPDATE card SET balance = {self.receiver_balance} WHERE number = {receiver_card};')
+                        
+                        cur.execute(
+                            UPDATE card SET balance = balance + ? WHERE number = ?;',
+                            (transfer, receiver_card)
+                        )
+                        
                         cur.execute(f'SELECT * FROM card WHERE number = {self.login_card}')
                         print(cur.fetchone())
                         print("Success!")
                         conn.commit()
-
             elif i == 4:
                 cur.execute(f"DELETE FROM card WHERE number = {self.login_card}")
                 conn.commit()
