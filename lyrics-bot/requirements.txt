@@ -1,0 +1,4 @@
+python-telegram-bot==21.6
+lyricsgenius==3.19.0
+python-dotenv==1.2.2
+pytest>=8.3.0
