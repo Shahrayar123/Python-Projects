@@ -1,0 +1,6 @@
+{
+    "python.terminal.useEnvFile": true,
+    "python.analysis.extraPaths": [
+        "./lyrics-bot/src"
+    ]
+}
