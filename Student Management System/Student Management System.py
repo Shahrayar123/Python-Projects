@@ -117,7 +117,7 @@ def f5():
 
 def f6():
 	main_window.deiconify()	
-	view_window.withdraw()
+	update_window.withdraw()
 
 def f7():
 	delete_window.deiconify()
