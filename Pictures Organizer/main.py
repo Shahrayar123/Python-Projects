@@ -2,6 +2,7 @@
 import argparse
 import glob
 import os
+import shutil
 
 import cv2
 
@@ -15,7 +16,8 @@ current_path = os.getcwd()
 # Load the cascade
 face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 
-imagens = glob.glob(f"{args.path}*.{args.extension}")
+extension = args.extension.lstrip(".")
+imagens = glob.glob(os.path.join(args.path, f"*.{extension}"))
 n_folders = 0
 total_images = len(imagens)
 
@@ -34,7 +36,7 @@ for j, img_path in enumerate(imagens):
             n_folders+=1
         except:
             pass
-        os.system(f"mv {img_path} {dest_path}")
+        shutil.move(img_path, dest_path)
     print (f"Done: {j}/{total_images}", end='\r')
 
 print (f"Nº of folders created: {n_folders}")
